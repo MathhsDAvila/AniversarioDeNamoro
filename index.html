@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+      <link rel="icon" href="/assets/icon/favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Especial - Nosso Segredo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: auto;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .access-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            min-height: auto;
+            max-height: 90vh;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .access-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .access-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .access-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .access-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 157, 0.5);
+            border-radius: 3px;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b9d;
+            animation: floatHeart 15s linear infinite;
+            opacity: 0.3;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        h1 {
+            color: #ff6b9d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+            animation: glow 2s infinite alternate;
+            flex-shrink: 0;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 2px 10px rgba(255, 107, 157, 0.3); }
+            100% { text-shadow: 0 5px 20px rgba(255, 107, 157, 0.5); }
+        }
+        
+        .enigma-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b9d;
+            flex-shrink: 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        .enigma-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #e0e0ff;
+            margin-bottom: 15px;
+        }
+        
+        .hint {
+            font-style: italic;
+            color: #ffb66b;
+            margin-top: 15px;
+            font-size: 1rem;
+            line-height: 1.5;
+            padding: 10px;
+            background: rgba(255, 182, 107, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #ffb66b;
+        }
+        
+        .password-form {
+            margin: 25px 0;
+            flex-shrink: 0;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: white;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+        
+        .password-input:focus {
+            border-color: #ff6b9d;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .password-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: normal;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff8ab3);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            flex-shrink: 0;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+        
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transform: rotate(30deg);
+            transition: transform 0.5s;
+        }
+        
+        .submit-btn:hover::after {
+            transform: translateX(100%) rotate(30deg);
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+            flex-shrink: 0;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .error-message {
+            background: rgba(255, 87, 87, 0.2);
+            border: 1px solid rgba(255, 87, 87, 0.3);
+            color: #ff8787;
+        }
+        
+        .success-message {
+            background: rgba(76, 217, 100, 0.2);
+            border: 1px solid rgba(76, 217, 100, 0.3);
+            color: #4cd964;
+        }
+        
+        .attempts-counter {
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        
+        .extra-hint {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(106, 142, 212, 0.15);
+            border-radius: 12px;
+            border: 1px dashed rgba(106, 142, 212, 0.4);
+            display: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            flex-shrink: 0;
+        }
+        
+        .extra-hint p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #a8c6ff;
+        }
+        
+        .show-hint-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+        
+        .show-hint-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 107, 157, 0.5);
+            color: #ff8ab3;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+                align-items: flex-start;
+                padding-top: 40px;
+            }
+            
+            .access-container {
+                padding: 30px 20px;
+                max-height: 85vh;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .enigma-text {
+                font-size: 1.1rem;
+            }
+            
+            .password-input {
+                padding: 12px 15px;
+                font-size: 1.1rem;
+            }
+            
+            .submit-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="access-container">
+        <div class="access-content">
+            <h1><i class="fas fa-lock"></i> Acesso Especial</h1>
+            
+            <div class="enigma-message">
+                <p class="enigma-text">
+                    Para acessar o site, você precisa descobrir a senha secreta. 
+                    A resposta está escondida em um cômodo da casa...
+                </p>
+                <p class="hint">
+                    💡 Dica: Pense em um lugar onde esquenta coisas e ainda te mostra o tempo...
+                </p>
+            </div>
+            
+            <form class="password-form" id="passwordForm">
+                <input 
+                    type="password" 
+                    class="password-input" 
+                    id="passwordInput" 
+                    placeholder="Digite a senha secreta..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-key"></i> Desvendar Segredo
+                </button>
+            </form>
+            
+            <div class="message error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i> Senha incorreta! Tente novamente.
+            </div>
+            
+            <div class="message success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> Senha correta! Acessando nossos momentos...
+            </div>
+            
+            <div class="attempts-counter" id="attemptsCounter">
+                Tentativas restantes: <span id="attemptsLeft">5</span>
+            </div>
+            
+            <button class="show-hint-btn" id="showHintBtn">
+                <i class="fas fa-lightbulb"></i> Preciso de mais uma dica
+            </button>
+            
+            <div class="extra-hint" id="extraHint">
+                <p><strong>Dica Extra:</strong> Ele está na cozinha</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        //  A SENHA AQUI!
+        const CORRECT_PASSWORD = "praia"; // Mudar a Senha se Necessario
+        
+        const MAX_ATTEMPTS = 5;
+        let attempts = 0;
+        let remainingAttempts = MAX_ATTEMPTS;
+        
+        // Limpar acesso anterior ao carregar a página
+        sessionStorage.removeItem('accessGranted');
+        
+        const passwordForm = document.getElementById('passwordForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const attemptsLeftSpan = document.getElementById('attemptsLeft');
+        const showHintBtn = document.getElementById('showHintBtn');
+        const extraHint = document.getElementById('extraHint');
+        
+        function init() {
+            createStars();
+            createHearts();
+            updateAttemptsDisplay();
+            passwordInput.focus();
+        }
+        
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.setProperty('--duration', `${Math.random() * 5 + 3}s`);
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function createHearts() {
+            const heartsContainer = document.getElementById('floatingHearts');
+            const hearts = ['❤️', '💖', '💕', '💗', '💓'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                heart.style.animationDelay = `${Math.random() * 15}s`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        function updateAttemptsDisplay() {
+            attemptsLeftSpan.textContent = remainingAttempts;
+            
+            if (remainingAttempts <= 2) {
+                attemptsCounter.style.color = '#ff6b6b';
+                attemptsCounter.style.fontWeight = 'bold';
+                
+                if (!extraHint.style.display || extraHint.style.display === 'none') {
+                    extraHint.style.display = 'block';
+                    showHintBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar dica';
+                }
+            }
+        }
+        
+        function showError() {
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            passwordInput.style.animation = 'none';
+            setTimeout(() => {
+                passwordInput.style.animation = 'shake 0.5s ease-in-out';
+            }, 10);
+            
+            setTimeout(() => {
+                passwordInput.style.animation = '';
+            }, 500);
+            
+            passwordInput.value = '';
+            passwordInput.focus();
+        }
+        
+        function showSuccess() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            passwordInput.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-check"></i> Acesso Concedido!';
+            submitBtn.style.background = 'linear-gradient(135deg, #4cd964, #2ecc71)';
+            
+            createConfetti();
+            
+            // ⭐⭐ REDIRECIONAMENTO CORRETO ⭐⭐
+            // Usar sessionStorage em vez de localStorage para acesso temporário
+            sessionStorage.setItem('accessGranted', 'true');
+            
+            // Redirecionar após 2 segundos
+            setTimeout(() => {
+                window.location.href = 'amor.html'; // Mude para o nome correto do seu arquivo
+            }, 2000);
+        }
+        
+        function createConfetti() {
+            const confettiCount = 100;
+            const colors = ['#ff6b9d', '#6a8ed4', '#ffb66b', '#6bff8b', '#ff6b6b'];
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '-20px';
+                confetti.style.zIndex = '10000';
+                confetti.style.opacity = '0.8';
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                });
+                
+                document.body.appendChild(confetti);
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+        }
+        
+        function checkPassword(password) {
+            const cleanPassword = password.trim().toLowerCase();
+            
+            if (cleanPassword === CORRECT_PASSWORD) {
+                return true;
+            }
+            
+            attempts++;
+            remainingAttempts = MAX_ATTEMPTS - attempts;
+            updateAttemptsDisplay();
+            
+            if (remainingAttempts <= 0) {
+                showError('Tentativas esgotadas! Recarregue a página para tentar novamente.');
+                passwordInput.disabled = true;
+                submitBtn.disabled = true;
+                showHintBtn.disabled = true;
+                return false;
+            }
+            
+            return false;
+        }
+        
+        passwordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = passwordInput.value;
+            
+            if (!password) {
+                showError('Por favor, digite a senha.');
+                return;
+            }
+            
+            if (checkPassword(password)) {
+                showSuccess();
+            } else {
+                showError();
+            }
+        });
+        
+        showHintBtn.addEventListener('click', function() {
+            extraHint.style.display = extraHint.style.display === 'block' ? 'none' : 'block';
+            this.innerHTML = extraHint.style.display === 'block' 
+                ? '<i class="fas fa-eye-slash"></i> Ocultar dica' 
+                : '<i class="fas fa-lightbulb"></i> Preciso de mais uma dica';
+        });
+        
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                passwordForm.submit();
+            }
+        });
+        
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

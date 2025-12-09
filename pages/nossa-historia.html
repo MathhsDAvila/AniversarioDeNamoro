@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+      <link rel="icon" href="/assets/icon/favicon2.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nossa Jornada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fef7f9;
+            color: #333;
+            padding: 0;
+            max-width: 100%;
+            margin: 0;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+        
+        /* ===== HEADER RESPONSIVO ===== */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 0 5%;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1001;
+        }
+        
+        .heart-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff8ab3, #6a8ed4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(106, 142, 212, 0.3);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #d46a8e, #6a8ed4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+        }
+        
+        /* ===== MENU HAMBURGUER ===== */
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            font-size: 1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #d46a8e;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .back-to-home {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #6a8ed4, #8ac6ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(106, 142, 212, 0.3);
+        }
+        
+        .back-to-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(106, 142, 212, 0.4);
+            background: linear-gradient(135deg, #5a7ec4, #7ab6f7);
+        }
+        
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, #d46a8e, #6a8ed4);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+        
+        /* ===== MENU MOBILE ===== */
+        @media screen and (max-width: 992px) {
+            .hamburger-menu {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 350px;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+                padding: 80px 20px 40px;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 10px 20px;
+                width: 100%;
+                text-align: center;
+                border-radius: 10px;
+                transition: all 0.3s;
+            }
+            
+            .nav-link:hover {
+                background: rgba(255, 138, 179, 0.1);
+                transform: translateX(-5px);
+            }
+            
+            .nav-link::after {
+                display: none;
+            }
+            
+            .back-to-home {
+                margin-top: 20px;
+                width: 80%;
+                justify-content: center;
+            }
+            
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.5);
+                backdrop-filter: blur(5px);
+                z-index: 999;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+            
+            .overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .logo-title {
+                font-size: 1.5rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .heart-logo {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+            
+            .nav-links {
+                width: 85%;
+            }
+        }
+        
+        /* ===== HERO SECTION APERFEIÇOADA ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2) 0%, rgba(255, 207, 224, 0.4) 25%, rgba(166, 216, 255, 0.3) 50%, rgba(182, 255, 232, 0.2) 100%);
+            margin-bottom: 40px;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(166, 216, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 207, 224, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            color: #d46a8e;
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-family: 'Caveat', cursive;
+            background: linear-gradient(to right, #d46a8e, #6a8ed4, #d46a8e);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+        
+        .hero-subtitle {
+            color: #6a8ed4;
+            font-size: 1.5rem;
+            font-style: italic;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .love-counter {
+            background: rgba(255, 255, 255, 0.9);
+            display: inline-flex;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .counter-item {
+            text-align: center;
+            padding: 0 20px;
+            border-right: 1px solid rgba(212, 106, 142, 0.2);
+        }
+        
+        .counter-item:last-child {
+            border-right: none;
+        }
+        
+        .counter-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d46a8e;
+            line-height: 1;
+            display: block;
+        }
+        
+        .counter-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+        
+        .hero-decoration {
+            position: absolute;
+            color: #ff8ab3;
+            font-size: 24px;
+            opacity: 0.6;
+            z-index: 0;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(5deg); 
+            }
+        }
+        
+        /* ===== TIMELINE APERFEIÇOADA ===== */
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            background: linear-gradient(to bottom, #ffb6d1, #6a8ed4, #8ac6ff);
+            top: -40px;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(212, 106, 142, 0.3);
+        }
+        
+        .container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        .left {
+            left: 0;
+            padding-right: 100px;
+        }
+        
+        .right {
+            left: 50%;
+            padding-left: 100px;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content {
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 5px solid #ff8ab3;
+            overflow: hidden;
+        }
+        
+        .content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+        }
+        
+        .content:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+        }
+        
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border: 6px solid #ff8ab3;
+            border-radius: 50%;
+            top: 25px;
+            z-index: 2;
+            box-shadow: 0 0 0 5px white, 0 0 20px rgba(212, 106, 142, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .container:hover::after {
+            transform: scale(1.2);
+            border-color: #6a8ed4;
+        }
+        
+        .left::after {
+            right: -15px;
+        }
+        
+        .right::after {
+            left: -15px;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            top: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff8ab3, #6a8ed4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 6px 15px rgba(212, 106, 142, 0.4);
+            z-index: 3;
+        }
+        
+        .left .timeline-icon {
+            right: -30px;
+        }
+        
+        .right .timeline-icon {
+            left: -30px;
+        }
+        
+        .date {
+            font-weight: bold;
+            color: #d46a8e;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background: rgba(212, 106, 142, 0.1);
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: #6a8ed4;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 207, 224, 0.5);
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+        }
+        
+        p {
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        
+        .checklist {
+            list-style: none;
+            margin-top: 20px;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 22px;
+            height: 22px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .checklist li.checked::before {
+            background: linear-gradient(135deg, #6a8ed4, #8ac6ff);
+            border-color: #6a8ed4;
+            content: '✓';
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .checklist li.unchecked::before {
+            background-color: #f8f8f8;
+            content: '○';
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .timeline-milestone {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: linear-gradient(to right, rgba(255, 138, 179, 0.1), rgba(106, 142, 212, 0.1));
+            border-radius: 20px;
+            color: #6a8ed4;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(106, 142, 212, 0.3);
+        }
+        
+        /* ===== SEÇÃO DE ESTATÍSTICAS ===== */
+        .stats-section {
+            background: linear-gradient(135deg, #fff9fb 0%, #f0f8ff 100%);
+            padding: 80px 20px;
+            margin: 60px 0;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .stats-title {
+            color: #d46a8e;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-family: 'Caveat', cursive;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .stats-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+            border-radius: 3px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, #ff8ab3, #6a8ed4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #d46a8e;
+            line-height: 1;
+            margin-bottom: 10px;
+            font-family: 'Caveat', cursive;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        /* ===== SEÇÃO DE POLAROIDS ===== */
+        .polaroids-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 60px 20px;
+            background-color: #fff9fb;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .polaroids-title {
+            color: #d46a8e;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-family: 'Caveat', cursive;
+        }
+        
+        .polaroids-title::before, .polaroids-title::after {
+            content: '✦';
+            font-size: 2rem;
+            color: #6a8ed4;
+            animation: spin 4s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .polaroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .polaroid {
+            background: white;
+            padding: 20px 20px 40px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            transform: rotate(calc(var(--rotation) * 1deg));
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .polaroid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4, #ff8ab3);
+            background-size: 200% auto;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.08);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+        
+        .polaroid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+            flex-grow: 1;
+            transition: transform 0.5s;
+        }
+        
+        .polaroid:hover img {
+            transform: scale(1.05);
+        }
+        
+        .polaroid-caption {
+            margin-top: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #555;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 24px;
+            animation: float 4s infinite ease-in-out;
+            opacity: 0.8;
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, #ffcfe0 0%, #a6d8ff 100%);
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 80px;
+            border-radius: 40px 40px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #ff8ab3, #6a8ed4);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-heart {
+            color: #d46a8e;
+            font-size: 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-text {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        /* Confetti effect */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #ff8ab3, #6a8ed4);
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        
+        /* Responsividade */
+        @media screen and (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .counter-number {
+                font-size: 2rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+                top: -30px;
+                bottom: -40px;
+            }
+            
+            .container {
+                width: 100%;
+                padding-left: 80px;
+                padding-right: 25px;
+                margin-bottom: 60px;
+            }
+            
+            .container::after {
+                left: 22px;
+            }
+            
+            .timeline-icon {
+                left: -15px !important;
+                right: auto !important;
+            }
+            
+            .left, .right {
+                left: 0;
+            }
+            
+            .right {
+                padding-left: 80px;
+                padding-right: 25px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .polaroid-grid {
+                grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+                gap: 25px;
+            }
+            
+            .polaroid {
+                height: 280px;
+            }
+            
+            .polaroid img {
+                height: 170px;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .love-counter {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .counter-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(212, 106, 142, 0.2);
+                padding: 10px 0;
+                width: 100%;
+            }
+            
+            .counter-item:last-child {
+                border-bottom: none;
+            }
+            
+            .polaroids-title {
+                font-size: 2.2rem;
+            }
+            
+            .stats-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Elegante -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="heart-logo">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="logo-text">
+                    <div class="logo-title">Nossa História</div>
+                    <div class="logo-subtitle">Nossa Jornada</div>
+                </div>
+            </div>
+            
+            <button class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="nav-links" id="navLinks">
+                <a href="#timeline" class="nav-link">Linha do Tempo</a>
+                <a href="#stats" class="nav-link">Estatísticas</a>
+                <a href="#polaroids" class="nav-link">Fotos</a>
+                <a href="#memories" class="nav-link">Memórias</a>
+                <a href="/amor.html" class="back-to-home">
+                    <i class="fas fa-home"></i>
+                    Página Principal
+                </a>
+            </nav>
+        </div>
+        <div class="overlay" id="overlay"></div>
+    </header>
+    
+    <!-- Conteúdo Principal -->
+    <main>
+        <section class="hero">
+            <!-- Decoração flutuante -->
+            <div class="hero-decoration" style="top: 20%; left: 10%;">❤️</div>
+            <div class="hero-decoration" style="top: 15%; right: 15%;">✨</div>
+            <div class="hero-decoration" style="bottom: 20%; left: 15%;">💕</div>
+            <div class="hero-decoration" style="bottom: 25%; right: 10%;">🌹</div>
+            
+            <div class="hero-content">
+                <h1>Nossa Jornada</h1>
+                <p class="hero-subtitle">Cada sorriso, cada olhar, cada momento compartilhado é uma página no livro do nosso amor. Do primeiro "oi" aos sonhos que ainda vamos construir juntos.</p>
+                
+                <div class="love-counter">
+                    <div class="counter-item">
+                        <span class="counter-number" id="daysTogether">730</span>
+                        <span class="counter-label">Dias Juntos</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="momentsCount">150+</span>
+                        <span class="counter-label">Momentos Especiais</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="photosCount">85+</span>
+                        <span class="counter-label">Fotos Guardadas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="dreamsCount">∞</span>
+                        <span class="counter-label">Sonhos por Vir</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Estatísticas -->
+        <section class="stats-section" id="stats">
+            <h2 class="stats-title">Nossa História em Números</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💑</div>
+                    <div class="stat-number">Desde 2023</div>
+                    <div class="stat-label">Juntos desde o início</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌊</div>
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Passeios à praia</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📸</div>
+                    <div class="stat-number">85+</div>
+                    <div class="stat-label">Fotos especiais</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">😊</div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Sorrisos compartilhados</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Linha do Tempo -->
+        <div class="timeline" id="timeline">
+            <!-- Encontro -->
+            <div class="container left">
+                <div class="timeline-icon">👫</div>
+                <div class="content">
+                    <div class="date">2023</div>
+                    <h2>Encontro</h2>
+                    <p>Nessas caminhos as cruzaram em um dia comum que se tornou extraordinário. A conversa simples na sala de aula, como se já nos conhecêssemos há tempos. Aquele início de conversa simplesmente marcou o início de tudo.</p>
+                    <ul class="checklist">
+                        <li class="unchecked">Avelino Ferreira</li>
+                        <li class="checked">Conexão Instantânea</li>
+                        <li class="checked">Primeira Conversa</li>
+                    </ul>
+                    <div class="timeline-milestone">🎯 Marco Inicial</div>
+                </div>
+            </div>
+            
+            <!-- Primeira Saída à Praia -->
+            <div class="container right">
+                <div class="timeline-icon">🏖️</div>
+                <div class="content">
+                    <div class="date">Janeiro 2024</div>
+                    <h2>A Primeira Saída à Praia</h2>
+                    <p>Nesse primeiro passeio depois de tudo à praia, revelou nossa paixão compartilhada pelo mar, pelas estrelas e pelos momentos que se tornam especiais quando vividos juntos.</p>
+                    <ul class="checklist">
+                        <li class="checked">Tarde Linda</li>
+                        <li class="checked">Um Dos Nossos Primeiros Passeios</li>
+                        <li class="checked">Primeiro Pôr do Sol Juntos</li>
+                    </ul>
+                    <div class="timeline-milestone">🌅 Primeira Aventura</div>
+                </div>
+            </div>
+            
+            <!-- O Pedido na Praia -->
+            <div class="container left">
+                <div class="timeline-icon">💍</div>
+                <div class="content">
+                    <div class="date">17 de Dezembro 2023</div>
+                    <h2>O Pedido na Praia</h2>
+                    <p>Com o som das ondas de fundo e o céu pintado de laranja e rosa, me ajoelhei na areia e pedi sua mão. Seu "sim" ecoou mais doce que qualquer melodia do mar. Aquele pôr do sol testemunhou o início do nosso para sempre.</p>
+                    <ul class="checklist">
+                        <li class="checked">Momento Único</li>
+                        <li class="checked">Pôr do Sol Perfeito</li>
+                        <li class="checked">O céu criava tons de dourado, laranja e rosa</li>
+                    </ul>
+                    <div class="timeline-milestone">💖 Compromisso</div>
+                </div>
+            </div>
+            
+            <!-- O Primeiro Beijo -->
+            <div class="container right">
+                <div class="timeline-icon">💋</div>
+                <div class="content">
+                    <div class="date">Janeiro 2024</div>
+                    <h2>O Primeiro Beijo</h2>
+                    <p>Nosso primeiro beijo foi algo magnífico, ali percebi que queria você para o resto da minha Vida. Um momento mágico que selou nossos sentimentos.</p>
+                    <ul class="checklist">
+                        <li class="checked">Coração Disparado</li>
+                        <li class="checked">Amor Intensificado</li>
+                        <li class="checked">Momento Inesquecível</li>
+                    </ul>
+                    <div class="timeline-milestone">✨ Primeira Declaração</div>
+                </div>
+            </div>
+            
+            <!-- Estudando Juntos -->
+            <div class="container left">
+                <div class="timeline-icon">📚</div>
+                <div class="content">
+                    <div class="date">2024</div>
+                    <h2>Finalmente Estudando Juntos</h2>
+                    <p>Onde começamos a estudar na mesma sala, compartilhando momentos, dificuldades, raiva, tristeza, angústia, amor, carinho e principalmente, dedicação de ambas as partes. Onde começamos a nos aproximar cada vez mais💓</p>
+                    <ul class="checklist">
+                        <li class="checked">Avelino Ferreira</li>
+                        <li class="checked">Conexão Diária</li>
+                        <li class="checked">Aprendizado Conjunto</li>
+                    </ul>
+                    <div class="timeline-milestone">🎓 Crescimento Juntos</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seção de Polaroids -->
+        <section class="polaroids-section" id="polaroids">
+            <h2 class="polaroids-title">Nossos Momentos em Polaroids</h2>
+            <div class="polaroid-grid">
+                <div class="polaroid" style="--rotation: -3">
+                    <img src="/assets/images/praia-porto-novo.jpg" alt="Praia ao pôr do sol">
+                    <div class="polaroid-caption">Nosso pôr do sol.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 2">
+                    <img src="/assets/images/Praiapp.webp" alt="Selfie na praia">
+                    <div class="polaroid-caption">Dia especial na praia.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -1">
+                    <img src="/assets/images/noitepraia.jpg" alt="Noite estrelada">
+                    <div class="polaroid-caption">Noite estrelada.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 4">
+                    <img src="/assets/images/maosdadas.jpg" alt="Mãos dadas">
+                    <div class="polaroid-caption">Nossas mãos unidas.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -2">
+                    <img src="/assets/images/rindo.jpg" alt="Momento especial">
+                    <div class="polaroid-caption">Rindo juntos.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 3">
+                    <img src="/assets/images/obmepbj.jpg" alt="OBMEP">
+                    <div class="polaroid-caption">Voltando da OBMEP.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -1">
+                    <img src="/assets/images/adoro.jpg" alt="Ainda do dia da Obmep">
+                    <div class="polaroid-caption">Adoro Lembrar Dessa Foto.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 4">
+                    <img src="/assets/images/rio.jpg" alt="Rio">
+                    <div class="polaroid-caption">Andando Pelo Rio.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -1">
+                    <img src="/assets/images/arigato.jpg" alt="Antes da Chuva">
+                    <div class="polaroid-caption">Momentos antes da Chuva.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -3">
+                    <img src="/assets/images/voltando.jpg" alt="Depois do Shopping">
+                    <div class="polaroid-caption">Indo Para O Shopping.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -2">
+                    <img src="/assets/images/hahah.jpg" alt="Andando de Skate">
+                    <div class="polaroid-caption">Rindo juntos de Skate.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -3">
+                    <img src="/assets/images/gotosa.jpg" alt="Praia">
+                    <div class="polaroid-caption">Simplesmente GOSTOSA.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -1">
+                    <img src="/assets/images/juju.jpg" alt="Noiz na praia">
+                    <div class="polaroid-caption">Juntos Na Praia.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: -3">
+                    <img src="/assets/images/treinando.jpg" alt="Treinando juntos">
+                    <div class="polaroid-caption">Treinando Juntos.</div>
+                </div>
+                
+                <div class="polaroid" style="--rotation: 2">
+                    <img src="/assets/images/li.jpg" alt="Selfie">
+                    <div class="polaroid-caption">Você Ficou Muito Linda.</div>
+                </div>
+
+                   <div class="polaroid" style="--rotation: -1">
+                    <img src="/assets/images/atual.jpg" alt="Mais Atual">
+                    <div class="polaroid-caption">Primeiro Cospley Combinando.</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Memórias -->
+        <section class="polaroids-section" id="memories" style="background: linear-gradient(135deg, #fff0f5 0%, #f0f8ff 100%);">
+            <h2 class="polaroids-title">Memórias Especiais</h2>
+            <p style="max-width: 800px; margin: 0 auto 40px; color: #666; line-height: 1.7; font-size: 1.1rem;">
+                Cada momento ao seu lado se tornou uma memória preciosa. Das risadas compartilhadas aos silêncios confortáveis, 
+                cada instante é um tesouro guardado no coração. Que nossa história continue sendo escrita com amor, respeito e 
+                muitas aventuras pela frente. Cada capítulo é mais bonito que o anterior.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px;">
+                <div style="padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); max-width: 320px; text-align: center; transition: transform 0.3s;">
+                    <h3 style="color: #d46a8e; margin-bottom: 15px; font-size: 1.5rem;"><i class="fas fa-star" style="margin-right: 10px; color: #ffd700;"></i>Nosso Primeiro Encontro</h3>
+                    <p style="color: #666; line-height: 1.6;">Aquele dia comum que se transformou no início de tudo extraordinário. Uma conversa simples que mudou nossas vidas para sempre.</p>
+                </div>
+                <div style="padding: 25px; background: white; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); max-width: 320px; text-align: center; transition: transform 0.3s;">
+                    <h3 style="color: #6a8ed4; margin-bottom: 15px; font-size: 1.5rem;"><i class="fas fa-heart" style="margin-right: 10px; color: #ff6b9d;"></i>O Sim na Praia</h3>
+                    <p style="color: #666; line-height: 1.6;">O momento em que nosso "para sempre" começou oficialmente. Um pôr do sol que testemunhou a promessa de uma vida juntos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="footer-text">Cada dia ao seu lado é um novo capítulo na nossa história de amor. Que nossa jornada continue sendo escrita com sorrisos, cumplicidade e infinitos momentos especiais.</p>
+            <p class="footer-text" style="font-size: 0.9rem; color: #888; margin-top: 20px;">© 2023 Anciano Ferreira. Todos os momentos guardados com carinho no coração.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Hamburguer
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const navLinks = document.getElementById('navLinks');
+        const overlay = document.getElementById('overlay');
+        const body = document.body;
+        
+        function toggleMenu() {
+            hamburgerMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            overlay.classList.toggle('active');
+            body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        hamburgerMenu.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link, .back-to-home').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+                overlay.classList.remove('active');
+                body.style.overflow = '';
+            });
+        });
+        
+        // Animação dos contadores
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+        
+        // Criar confetti
+        function createConfetti() {
+            const colors = ['#ff8ab3', '#6a8ed4', '#8ac6ff', '#ffb6d1'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.opacity = '0.8';
+                
+                document.body.appendChild(confetti);
+                
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+        
+        // Efeitos de rolagem
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animação dos números na seção hero
+            const daysElement = document.getElementById('daysTogether');
+            if (daysElement) {
+                animateCounter(daysElement, 0, 730, 2000);
+            }
+            
+            // Criar corações flutuantes
+            const polaroidsSection = document.querySelector('.polaroids-section');
+            const hearts = ['❤️', '💖', '💕', '✨', '🤍', '🥰', '💘', '💝', '🌸', '🌺'];
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.animationDelay = `${Math.random() * 3}s`;
+                heart.style.animationDuration = `${Math.random() * 3 + 3}s`;
+                polaroidsSection.appendChild(heart);
+            }
+            
+            // Confetti ao carregar a página
+            setTimeout(createConfetti, 500);
+            
+            // Anima os containers conforme a rolagem
+            const containers = document.querySelectorAll('.container');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            containers.forEach(container => {
+                container.style.animationPlayState = 'paused';
+                observer.observe(container);
+            });
+            
+            // Efeito de scroll no header
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('.main-header');
+                if (window.scrollY > 100) {
+                    header.style.padding = '0 5%';
+                    header.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.15)';
+                    header.style.backdropFilter = 'blur(15px)';
+                } else {
+                    header.style.padding = '0 5%';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+                    header.style.backdropFilter = 'blur(10px)';
+                }
+            });
+            
+            // Suaviza a navegação por âncoras
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if (navLinks.classList.contains('active')) {
+                        toggleMenu();
+                    }
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Fecha menu ao redimensionar a janela
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 992) {
+                    hamburgerMenu.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    overlay.classList.remove('active');
+                    body.style.overflow = '';
+                }
+            });
+            
+            // Adicionar efeito de digitação ao título
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const text = heroTitle.textContent;
+                heroTitle.textContent = '';
+                let i = 0;
+                const typeWriter = () => {
+                    if (i < text.length) {
+                        heroTitle.textContent += text.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 100);
+                    }
+                };
+                // Inicia após um breve delay
+                setTimeout(typeWriter, 500);
+            }
+        });
+    </script>
+</body>
+</html>
